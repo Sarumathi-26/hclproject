@@ -103,7 +103,7 @@
 
     /* ===== hero ===== */
     .hero {
-      min-height: 50vh;
+      min-height: 40vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -133,36 +133,68 @@
       border: 1px solid #f5d1ff;
     }
 
-    /* about section */
+    /* about section (first) */
     .about-text {
       font-size: 1.2rem;
       line-height: 1.6;
       background: rgba(255,255,255,0.3);
       padding: 2rem;
       border-radius: 40px;
+      margin-bottom: 30px;
     }
 
-    .about-highlight {
-      background: #FFF5BA;
+    /* Quick Info Cards - clean organized layout */
+    .quick-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin: 30px 0 50px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
       border-radius: 30px;
-      padding: 1.5rem;
+      padding: 1.5rem 1rem;
       text-align: center;
-      box-shadow: 0 10px 20px #ffe0b0;
-      margin-top: 20px;
-    }
-    .about-highlight i {
-      font-size: 2rem;
-      color: #b282b3;
-      margin-right: 8px;
+      box-shadow: 0 15px 30px -10px rgba(170, 140, 200, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.2s ease;
     }
 
-    /* ===== GIRL + ORBIT INTEGRATED ===== */
+    .info-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .info-card i {
+      font-size: 2.5rem;
+      color: #b282b3;
+      margin-bottom: 10px;
+    }
+
+    .info-card .label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #5d4a6e;
+      letter-spacing: 0.5px;
+    }
+
+    .info-card .value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #3a2b4a;
+      margin-top: 5px;
+      word-break: break-word;
+    }
+
+    /* GIRL + ORBIT INTEGRATED */
     .girl-orbit-unit {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 50px 0 50px;
+      margin: 40px 0 50px;
       position: relative;
     }
 
@@ -189,7 +221,6 @@
       transform: scale(1.02);
     }
 
-    /* orbiting skills positioned absolutely around the girl */
     .orbit-around-girl {
       position: absolute;
       top: 0;
@@ -341,6 +372,7 @@
       .girl-container { width: 200px; height: 200px; }
       .orbit-skill { width: 75px; height: 75px; }
       .orbit-skill i { font-size: 1.7rem; }
+      .quick-info-grid { grid-template-columns: 1fr; }
     }
     /* fade-in animation */
     .fade-section {
@@ -368,22 +400,39 @@
       </div>
     </section>
 
-    <!-- about section -->
+    <!-- ABOUT ME section (displayed first, as requested) -->
     <section class="fade-section" id="about">
       <h2>🌸 about me</h2>
       <div class="about-text glass-card">
         I am a third-year Electronics and Communication Engineering student who recently started learning coding. I am highly interested in IT companies and passionate about developing my technical and problem-solving skills. I enjoy learning new technologies and working on innovative projects.
       </div>
-      <div class="about-highlight">
-        <i class="fa-regular fa-heart"></i> <strong>quick info</strong><br>
-        <i class="fa-regular fa-envelope"></i> sarumathi269@gmail.com<br>
-        <i class="fa-brands fa-github"></i> <i class="fa-brands fa-linkedin"></i> GitHub · LinkedIn<br>
-        ⚡ beginner coder · eager learner
-      </div>
     </section>
 
-    <!-- ========== INTEGRATED GIRL + ORBIT UNIT ========== -->
-    <!-- This block contains the girl and the skills orbiting around her -->
+    <!-- QUICK INFO section (clean, organized grid below About Me) -->
+    <div class="quick-info-grid fade-section">
+      <div class="info-card">
+        <i class="fa-regular fa-envelope"></i>
+        <div class="label">Email</div>
+        <div class="value">sarumathi269@gmail.com</div>
+      </div>
+      <div class="info-card">
+        <i class="fa-brands fa-github"></i>
+        <div class="label">GitHub</div>
+        <div class="value">Sarumathi-26</div>
+      </div>
+      <div class="info-card">
+        <i class="fa-solid fa-code"></i>
+        <div class="label">Beginner Coder</div>
+        <div class="value">Python · C · Java</div>
+      </div>
+      <div class="info-card">
+        <i class="fa-regular fa-lightbulb"></i>
+        <div class="label">Eager Learner</div>
+        <div class="value">Always exploring</div>
+      </div>
+    </div>
+
+    <!-- INTEGRATED GIRL + ORBIT UNIT -->
     <div class="girl-orbit-unit fade-section" id="girlOrbitUnit">
       <div class="girl-container" id="clickableGirl">
         <!-- anime girl image -->
@@ -401,7 +450,7 @@
       </div>
     </div>
 
-    <!-- projects section (right after the integrated unit) -->
+    <!-- projects section -->
     <section class="fade-section" id="projects">
       <h2>💻 current project</h2>
       <div class="project-card glass-card" style="max-width: 800px;">
@@ -485,19 +534,18 @@
       const girlContainer = document.getElementById('clickableGirl');
       const girlImg = document.querySelector('.anime-girl');
 
-      // Function to place skills in a circle around the girl (relative to .girl-container)
+      // Function to place skills in a circle around the girl
       function buildOrbitAroundGirl() {
         orbitContainer.innerHTML = ''; 
-        const radius = 140; // distance from center of girl
-        // Since .girl-container is 260x260, center is at 130px,130px
-        const centerX = 130; 
+        const radius = 140; // distance from center
+        const centerX = 130; // half of 260px container
         const centerY = 130;
         const count = skills.length;
         const angleStep = (2 * Math.PI) / count;
         
         skills.forEach((skill, index) => {
-          const angle = index * angleStep + 0.2; // offset for nice spacing
-          const x = centerX + radius * Math.cos(angle) - 45; // 45 = half of skill width (90/2)
+          const angle = index * angleStep + 0.2;
+          const x = centerX + radius * Math.cos(angle) - 45; // 45 = half skill width
           const y = centerY + radius * Math.sin(angle) - 45;
           const div = document.createElement('div');
           div.className = 'orbit-skill';
@@ -515,13 +563,11 @@
 
       buildOrbitAroundGirl();
 
-      // Touch / click on the girl toggles the orbit visibility
+      // Click/touch on the girl toggles orbit visibility
       girlContainer.addEventListener('click', (e) => {
         e.stopPropagation();
         orbitContainer.classList.toggle('hidden-orbit');
       });
-
-      // Also add touch event for mobile
       girlContainer.addEventListener('touchstart', (e) => {
         e.preventDefault();
         orbitContainer.classList.toggle('hidden-orbit');
